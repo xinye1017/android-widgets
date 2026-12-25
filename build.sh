@@ -18,7 +18,7 @@ rm -rf "$OUT" && mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex"
   --manifest "$APP/AndroidManifest.xml" \
   --java "$OUT/gen" \
   --min-sdk-version 26 --target-sdk-version 34 \
-  --version-code 1 --version-name 1.0 \
+  --version-code 2 --version-name 2.0 \
   "$OUT/res.zip"
 
 javac -encoding UTF-8 -source 17 -target 17 \
@@ -31,12 +31,12 @@ javac -encoding UTF-8 -source 17 -target 17 \
 cd "$OUT/dex" && zip -q ../unsigned.apk classes.dex && cd ../..
 "$BT/zipalign" -f 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 
-if [ ! -f "$OUT/debug.keystore" ]; then
-  keytool -genkeypair -keystore "$OUT/debug.keystore" -storepass android \
+if [ ! -f "debug.keystore" ]; then
+  keytool -genkeypair -keystore "debug.keystore" -storepass android \
     -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 \
     -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 fi
-"$BT/apksigner" sign --ks "$OUT/debug.keystore" --ks-pass pass:android \
+"$BT/apksigner" sign --ks "debug.keystore" --ks-pass pass:android \
   --key-pass pass:android --out mio-companion.apk "$OUT/aligned.apk"
 "$BT/apksigner" verify mio-companion.apk
 "$BT/aapt" dump badging mio-companion.apk | head -5

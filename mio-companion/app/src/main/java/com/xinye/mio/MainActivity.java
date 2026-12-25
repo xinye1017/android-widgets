@@ -16,6 +16,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        MioAnimService.tryStart(this);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -23,7 +24,7 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(Color.rgb(240, 246, 251));
 
         ImageView image = new ImageView(this);
-        image.setImageResource(R.drawable.mio_local);
+        image.setImageResource(R.drawable.mio_full);
         image.setScaleType(ImageView.ScaleType.CENTER_CROP);
         root.addView(image, new LinearLayout.LayoutParams(640, 640));
 

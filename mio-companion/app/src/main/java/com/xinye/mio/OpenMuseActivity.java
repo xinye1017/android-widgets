@@ -15,6 +15,7 @@ public class OpenMuseActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        MioAnimService.tryStart(this);
         boolean opened = false;
         for (String pkg : MUSE_PACKAGES) {
             Intent launch = getPackageManager().getLaunchIntentForPackage(pkg);
